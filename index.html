@@ -985,6 +985,15 @@
   });
   var REQUIRED = ['company', 'name', 'email'];
   var sending = false;
+  /* QR等の目印（?src=）を覚えておく＝コラムへ移って戻った・後日もう一度来た人も、フォームの「送信元ページ」に目印が残る
+     （2026-12-10 久保田さん「なんとかならないの？」）。90日で忘れる。 */
+  var ofSrc = '';
+  try {
+    var mSrc = /[?&]src=([A-Za-z0-9_-]{1,20})/.exec(location.search);
+    if (mSrc) { ofSrc = mSrc[1]; localStorage.setItem('of_src', ofSrc + '|' + Date.now()); }
+    else { var kept = String(localStorage.getItem('of_src') || '').split('|');
+      if (kept[0] && Date.now() - Number(kept[1] || 0) < 90 * 864e5) ofSrc = kept[0]; }
+  } catch (e) {}
 
   function val(k) {
     if (radios[k]) {
@@ -1054,7 +1063,7 @@
       founded: val('founded'), message: val('message'),
       prefer: val('prefer'), wish1: val('wish1'), wish2: val('wish2'), wish3: val('wish3'),
       website: fields.website ? String(fields.website.value || '') : '',
-      page: location.href, ua: navigator.userAgent
+      page: location.href + (ofSrc && location.href.indexOf('src=') < 0 ? ' (src=' + ofSrc + ')' : ''), ua: navigator.userAgent
     });
     /* URL未設定（プレースホルダのまま）なら送らずに失敗扱い＝mailto保険を出す */
     if (!/^https:\/\//.test(GAS_URL)) { done(true); return; }
