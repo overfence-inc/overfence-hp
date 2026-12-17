@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a1f">
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-GVK8Z1334K"></script>
+<script>addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-GVK8Z1334K";document.head.appendChild(s);},1500);});</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GVK8Z1334K');</script>
 
 
@@ -231,7 +231,7 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/035cc5595c1a.webp">
@@ -798,6 +798,12 @@ h2{font:800 clamp(34px,5.6vw,80px)/1.22 var(--serif);letter-spacing:.01em;margin
 
 /* 4) 輪を軽く：ぼかしをやめ、回る面を合成専用にする */
 .ring__r{will-change:transform}.ring__k{will-change:opacity}
+
+/* v27 見やすさ（2026-12-17）：明るい地の節番号・英字見出しを濃く／足元の小さい文字を明るく／読み上げ用の見えない文字 */
+.sh__no{color:#ad4b25}[data-dark] .sh__no{color:var(--o)}
+.sh__en{color:#1b6f80}[data-dark] .sh__en{color:var(--aqua)}
+.ft__c{color:#8a9a9d}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -1113,7 +1119,7 @@ h2{font:800 clamp(34px,5.6vw,80px)/1.22 var(--serif);letter-spacing:.01em;margin
 
   /* ---- 1字ずつに分ける（読み上げ用に元の文を aria-label に残す） ---- */
   $$('.split').forEach(function(el){
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g,''));
+    var vh = d.createElement('span'); vh.className = 'vh'; vh.textContent = el.textContent.replace(/\s+/g,'');
     var i = 0;
     (function walk(n){
       [].slice.call(n.childNodes).forEach(function(c){
@@ -1140,6 +1146,7 @@ h2{font:800 clamp(34px,5.6vw,80px)/1.22 var(--serif);letter-spacing:.01em;margin
         } else if (c.nodeType === 1 && c.tagName !== 'BR'){ walk(c); }
       });
     })(el);
+    el.insertBefore(vh, el.firstChild);
   });
 
   /* ---- 画面に入ったら .in ---- */
@@ -1205,7 +1212,7 @@ h2{font:800 clamp(34px,5.6vw,80px)/1.22 var(--serif);letter-spacing:.01em;margin
         DL[i] = p[3] === 0 ? .35 + rnd() * .5 : rnd() * .55 + (Math.abs(p[0]) / 12); }
     };
     var layout = function(){
-      var r = gateEl.getBoundingClientRect(); DPR = Math.min(2, window.devicePixelRatio || 1);
+      var r = gateEl.getBoundingClientRect(); DPR = Math.min(1.5, window.devicePixelRatio || 1);
       W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
       var wb = win.getBoundingClientRect();
       F = Math.min(H * 1.0, W * 1.9);
