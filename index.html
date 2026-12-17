@@ -822,6 +822,51 @@ h2{font-size:clamp(30px,min(3.8vw,7.5vh),56px)}
 .ring__c{font-size:clamp(32px,min(4vw,7vh),64px)}
 .ring__k{--R:clamp(220px,min(28vw,46vh),440px);width:clamp(110px,min(13vw,19vh),210px)}
 }
+/* v30 PC（2026-12-17）：PCで全体の大きさを見直し（一画面に入る量を増やす・スマホは変えない） */
+@media (min-width:768px){
+.hero__h1{font-size:clamp(36px,min(4.2vw,8.5vh),64px)}
+h2{font-size:clamp(26px,min(2.9vw,6vh),42px)}
+.faq__sh h2,.ct__h{font-size:clamp(26px,2.6vw,38px)!important}
+.sec{padding:clamp(56px,5vw,84px) 0}
+.sh{margin-bottom:clamp(28px,3vw,44px)}
+.pains__list li{grid-template-columns:72px 1fr;padding:18px 0;gap:16px}
+.pn{font-size:44px}
+.pains__list p{font-size:clamp(17px,1.5vw,21px)}
+.over{margin-top:48px;padding:32px 0}
+.over__t{font-size:clamp(26px,2.8vw,40px)}
+.band{height:clamp(300px,28vw,420px);margin-top:clamp(48px,4vw,64px)}
+.band figcaption{font-size:clamp(24px,2.6vw,38px);bottom:40px}
+.why__in{gap:clamp(32px,4vw,64px)}
+.why__it{padding:28px 0}
+.why__it .big{font-size:clamp(44px,4vw,64px)}
+.why__it h3{font-size:clamp(19px,1.6vw,23px)}
+.zero{margin-top:56px}
+.zero__q{font-size:clamp(20px,2vw,28px)}
+.pcard{padding:clamp(28px,3vw,44px);gap:clamp(28px,3vw,48px);border-radius:22px}
+.pcard__num .count{font-size:clamp(48px,4.6vw,72px)}
+.faq__in,.ct__in{gap:clamp(32px,4vw,64px)}
+.co__dl div{padding:14px 0}
+.form{padding:clamp(24px,2.6vw,36px)}
+.f input[type=text],.f input[type=email],.f textarea{padding:10px 14px}
+.ft{padding-top:clamp(56px,5vw,80px)}
+.ft__cta{padding-bottom:32px;margin-bottom:40px}
+.ft__cta-t{font-size:clamp(30px,3.6vw,56px)}
+.ft__cta-a{width:clamp(48px,4.4vw,72px);font-size:24px}
+.ft__word{font-size:clamp(48px,9vw,160px);margin-top:48px}
+.fg{height:40px;margin-bottom:32px}
+.qa__b{padding:14px 0}
+.svc__card{padding:clamp(24px,2.4vw,36px)}
+.svc__card h3{font-size:clamp(20px,1.7vw,24px)}
+.p2{padding:clamp(22px,2.2vw,32px)}
+.ring__c{font-size:clamp(30px,min(3.4vw,6.5vh),52px)}
+}
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){.ring{height:170vh}}
+/* v30 直し：最初の四角はすぐ出す・図の線は矢印で短く・料金は数え上げない */
+.js .gate__win,.js .gate__win .hero__lead > *{opacity:1;transform:none;transition:none}
+@media (min-width:768px){.flow{grid-template-columns:auto 64px auto 64px auto;justify-content:start;gap:12px}}
+.flow__a{display:block;height:1.5px;background:var(--o);position:relative}
+.flow__a::after{content:"";position:absolute;right:0;top:50%;width:8px;height:8px;border-top:1.5px solid var(--o);border-right:1.5px solid var(--o);transform:translateY(-50%) rotate(45deg)}
+@media (max-width:767px){.flow__a{display:none}}
 </style>
 </head>
 <body>
@@ -904,9 +949,9 @@ h2{font-size:clamp(30px,min(3.8vw,7.5vh),56px)}
 
     <div class="flow rv" aria-hidden="true">
       <div class="flow__n">お客様</div>
-      <svg class="flow__l" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 10 H200"/></svg>
+      <span class="flow__a"></span>
       <div class="flow__n flow__n--hub">窓口はひとつ</div>
-      <svg class="flow__l" viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M0 10 H200"/></svg>
+      <span class="flow__a"></span>
       <div class="flow__pair"><span>税務＝税理士</span><span>経理＝当社</span></div>
     </div>
 
@@ -1424,7 +1469,7 @@ h2{font-size:clamp(30px,min(3.8vw,7.5vh),56px)}
   });
 
   /* ---- 料金のカウントアップ ---- */
-  $$('.count').forEach(function(el){
+  [].forEach(function(el){ /* v30：数え上げはやめた（数字は最初から27,500） */
     var to = +el.getAttribute('data-to'); if (RM || !IO) return;
     var o = new IntersectionObserver(function(es){ if (!es[0].isIntersecting) return; o.disconnect();
       var t0 = null; (function step(ts){ if (!t0) t0 = ts; var p = Math.min(1, (ts - t0)/1600), e = 1 - Math.pow(1-p, 4);
